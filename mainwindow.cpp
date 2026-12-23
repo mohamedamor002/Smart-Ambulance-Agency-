@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "assistant.h"
+#include "config.h"
 #include "ui_mainwindow.h"
 #include "weather.h"
 MainWindow::MainWindow(QWidget *parent, const Staff &loggedInuser)
@@ -1834,7 +1835,7 @@ void MainWindow::setwindowHome() {
   connect(ui->pushButtonchat, &QPushButton::clicked, this, [this]() {
     QString prompt = ui->lineEditchat->text();
     QString model = "davinci";
-    QString api_key = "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";
+    QString api_key = Config::get()->value("apis/openai_key").toString();
     assistant::generate_and_display_text(prompt, model, api_key,
                                          ui->plainTextEditchat);
   });
@@ -2116,9 +2117,7 @@ void MainWindow::arduinoSetup() {
 }
 
 void MainWindow::getMapImage() {
-  QString apiKey =
-      "fMMo88whlGnaY4fBOUhW~ER47Ons-jnYFPFZPwm2UQg~AgnRTqvOXh0b9yCe3Rrxv-"
-      "2o07W3PkZJkMzm3NbKQlswXNy0gYraV5K2tAivstJE";
+  QString apiKey = Config::get()->value("apis/bing_maps_key").toString();
   QString query = ui->lineEdit->text();
   QString mapSize = QString::number(1300) + "," + QString::number(300);
   int zoomLevel = 14;

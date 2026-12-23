@@ -1,4 +1,5 @@
 #include "weather.h"
+#include "config.h"
 
 Weather::Weather(double feelsLike, double gnd, double temp, double tempMax,
                  double tempMin, double sea, double pressure, double hum,
@@ -57,7 +58,7 @@ void Weather::getInfos(const QGeoCoordinate &coord,
           {"lat", QString::number(coord.latitude())},
           // {"q", option + ",tun"},
           {"units", "Metric"},
-          {"appid", "66f1a2571adc7f4dcdda008c534bf9bb"},
+          {"appid", Config::get()->value("apis/openweather_key").toString()},
       },
       callback);
 }
@@ -69,7 +70,7 @@ void Weather::getInfos(const QString &location,
           {"q", location},
           // {"q", option + ",tun"},
           {"units", "Metric"},
-          {"appid", "66f1a2571adc7f4dcdda008c534bf9bb"},
+          {"appid", Config::get()->value("apis/openweather_key").toString()},
       },
       callback);
 }
@@ -86,7 +87,7 @@ void Weather::getInfos(const QString &location,
 //     if(curl) {
 //         // set the cURL options
 //         curl_easy_setopt(curl, CURLOPT_URL,
-//         ("http://api.openweathermap.org/data/2.5/weather?q="+option+",tun&units=metric&appid=66f1a2571adc7f4dcdda008c534bf9bb").toStdString().c_str());
+//         ("http://api.openweathermap.org/data/2.5/weather?q="+option+",tun&units=metric&appid=YOUR_KEY").toStdString().c_str());
 //         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCallback);
 //         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &data);
 
